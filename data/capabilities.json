@@ -1,0 +1,933 @@
+{
+  "schemaVersion": "2.0",
+  "catalogVersion": "demo-20261220",
+  "items": [
+    {
+      "capabilityId": "static-host",
+      "name": "靜態託管",
+      "description": "提供 HTML、CSS、JS 與靜態資產。",
+      "requiredWhen": "不需要後端執行環境的網站。",
+      "omitWhen": "有 SSR 或持久狀態時，搭配後端服務。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "storage-capacity",
+          "name": "儲存容量",
+          "unit": "gb-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "static-requests",
+          "name": "靜態請求",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        },
+        {
+          "id": "visitor-egress",
+          "name": "訪客出站流量",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "origin-egress",
+          "name": "原站傳輸",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [
+        "paas"
+      ],
+      "hiddenCosts": [
+        "原站流量、HTTPS edge 與請求"
+      ]
+    },
+    {
+      "capabilityId": "tls",
+      "name": "HTTPS",
+      "description": "保護瀏覽器與網站間的傳輸。",
+      "requiredWhen": "公開網站與 API。",
+      "omitWhen": "純私網仍應依內部安全要求評估加密。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "tls",
+          "name": "HTTPS 基礎費",
+          "unit": "site-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "憑證或 edge 組合的固定費"
+      ]
+    },
+    {
+      "capabilityId": "virtual-machine",
+      "name": "虛擬機",
+      "description": "執行網站與 API，由使用者管理作業系統。",
+      "requiredWhen": "需要 OS 控制、長連線或自管執行環境。",
+      "omitWhen": "靜態網站通常用靜態主機。",
+      "dependencies": [
+        "disk",
+        "public-ip"
+      ],
+      "meters": [
+        {
+          "id": "vm-hours",
+          "name": "VM 運算",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "visitor-egress",
+          "name": "訪客出站流量",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [
+        "managed-container",
+        "paas"
+      ],
+      "hiddenCosts": [
+        "授權、磁碟、公網 IP、流量"
+      ]
+    },
+    {
+      "capabilityId": "disk",
+      "name": "磁碟",
+      "description": "提供 VM 的持久區塊儲存。",
+      "requiredWhen": "VM 系統碟或需要持久磁碟。",
+      "omitWhen": "純靜態託管無須自配系統碟。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "disk-capacity",
+          "name": "系統磁碟",
+          "unit": "gib-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "disk-iops",
+          "name": "配置 IOPS",
+          "unit": "iops-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "disk-throughput",
+          "name": "配置吞吐量",
+          "unit": "mbps-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [
+        "object-storage"
+      ],
+      "hiddenCosts": [
+        "配置 IOPS 與吞吐量"
+      ]
+    },
+    {
+      "capabilityId": "public-ip",
+      "name": "公網 IP",
+      "description": "提供 VM 對外入口的公網位址。",
+      "requiredWhen": "直接對外的 VM 範本。",
+      "omitWhen": "受管入口或私網可能使用不同配置。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "ip-hours",
+          "name": "公網 IP",
+          "unit": "ip-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [
+        "load-balancer"
+      ],
+      "hiddenCosts": [
+        "閒置位址、區域與 IP 版本"
+      ]
+    },
+    {
+      "capabilityId": "managed-container",
+      "name": "受管容器",
+      "description": "執行容器映像，由雲端管理主機。",
+      "requiredWhen": "Docker 或可打包的 API 服務。",
+      "omitWhen": "純靜態網站不需要容器。",
+      "dependencies": [
+        "registry",
+        "ingress"
+      ],
+      "meters": [
+        {
+          "id": "container-cpu",
+          "name": "容器 vCPU",
+          "unit": "vcpu-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "container-ram",
+          "name": "容器記憶體",
+          "unit": "gib-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "app-requests",
+          "name": "API 請求",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        },
+        {
+          "id": "container-scaling",
+          "name": "閒置／最小副本",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [
+        "virtual-machine",
+        "paas"
+      ],
+      "hiddenCosts": [
+        "閒置時間、最小副本、映像儲存"
+      ]
+    },
+    {
+      "capabilityId": "paas",
+      "name": "受管應用",
+      "description": "由平台代管應用程式的執行環境。",
+      "requiredWhen": "使用平台支援的 Web／API 技術。",
+      "omitWhen": "需要完整 OS 控制時另評估 VM。",
+      "dependencies": [
+        "ingress"
+      ],
+      "meters": [
+        {
+          "id": "app-hours",
+          "name": "受管應用運行時數",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "app-requests",
+          "name": "API 請求",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [
+        "virtual-machine",
+        "managed-container"
+      ],
+      "hiddenCosts": [
+        "固定執行個體、請求與運行限制"
+      ]
+    },
+    {
+      "capabilityId": "registry",
+      "name": "映像登錄",
+      "description": "保存應用容器映像。",
+      "requiredWhen": "容器部署使用私有映像庫時。",
+      "omitWhen": "未使用容器時不需選。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "image-storage",
+          "name": "映像儲存",
+          "unit": "gb-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "image-transfer",
+          "name": "映像傳輸",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "映像儲存與跨區下載流量"
+      ]
+    },
+    {
+      "capabilityId": "ingress",
+      "name": "應用入口",
+      "description": "將公開請求交給應用執行環境。",
+      "requiredWhen": "受管應用或容器對外服務。",
+      "omitWhen": "僅在私網使用時另選受限入口。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "edge-requests",
+          "name": "入口請求",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        },
+        {
+          "id": "visitor-egress",
+          "name": "訪客出站流量",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [
+        "load-balancer"
+      ],
+      "hiddenCosts": [
+        "受管 ingress、資料處理及出口流量"
+      ]
+    },
+    {
+      "capabilityId": "sql",
+      "name": "受管 SQL",
+      "description": "保存會員、交易或業務資料。",
+      "requiredWhen": "需要關聯式資料庫與持久性。",
+      "omitWhen": "純展示或外部表單通常不需要。",
+      "dependencies": [
+        "backup",
+        "private-network"
+      ],
+      "meters": [
+        {
+          "id": "sql-hours",
+          "name": "SQL 運算",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "sql-capacity",
+          "name": "SQL 資料容量",
+          "unit": "gib-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "sql-iops",
+          "name": "SQL IO",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        },
+        {
+          "id": "sql-transfer",
+          "name": "SQL 網路",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "IO、備份、網路與版本限制"
+      ]
+    },
+    {
+      "capabilityId": "backup",
+      "name": "備份",
+      "description": "為持久資料提供還原來源。",
+      "requiredWhen": "資料庫、交易或持久檔案。",
+      "omitWhen": "可從版本庫重建的靜態檔案另行評估。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "backup-capacity",
+          "name": "備份儲存",
+          "unit": "gb-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "backup-restore",
+          "name": "備份還原",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "還原與跨區副本"
+      ]
+    },
+    {
+      "capabilityId": "private-network",
+      "name": "私網",
+      "description": "在受限制的網路中連接應用與資料。",
+      "requiredWhen": "受管資料庫或明确要求網路隔離。",
+      "omitWhen": "公開入口僅開啟所需服務。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "private-connectivity",
+          "name": "私網連線",
+          "unit": "endpoint-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "私有端點與跨區網路"
+      ]
+    },
+    {
+      "capabilityId": "object-storage",
+      "name": "物件儲存",
+      "description": "保存上傳檔案與跨副本持久資產。",
+      "requiredWhen": "應用上傳檔案或需要非本機儲存。",
+      "omitWhen": "沒有持久檔案時可省略。",
+      "dependencies": [
+        "backup"
+      ],
+      "meters": [
+        {
+          "id": "object-capacity",
+          "name": "物件容量",
+          "unit": "gb-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "object-read",
+          "name": "物件讀取",
+          "unit": "request",
+          "unitQuantity": 1000,
+          "period": "monthly"
+        },
+        {
+          "id": "object-write",
+          "name": "物件寫入",
+          "unit": "request",
+          "unitQuantity": 1000,
+          "period": "monthly"
+        },
+        {
+          "id": "object-egress",
+          "name": "物件傳輸",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [
+        "disk"
+      ],
+      "hiddenCosts": [
+        "請求、下載、取回與複寫"
+      ]
+    },
+    {
+      "capabilityId": "dns",
+      "name": "DNS 與網域",
+      "description": "將自訂網域解析到網站入口。",
+      "requiredWhen": "使用自訂網域時。",
+      "omitWhen": "使用平台提供的網址時可省略。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "dns-zone",
+          "name": "DNS 區域",
+          "unit": "zone-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "dns-queries",
+          "name": "DNS 查詢",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        },
+        {
+          "id": "domain-renewal",
+          "name": "網域續約",
+          "unit": "domain-year",
+          "unitQuantity": 1,
+          "period": "annual"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "年度續約與 DNS 請求"
+      ]
+    },
+    {
+      "capabilityId": "monitoring",
+      "name": "監控與日誌",
+      "description": "保留診斷資料及服務監測。",
+      "requiredWhen": "動態應用、交易或明確要求監控。",
+      "omitWhen": "靜態站可先確認平台內建基礎監控。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "log-ingest",
+          "name": "日誌擷取",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "log-retention",
+          "name": "日誌保留",
+          "unit": "gb-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "metrics",
+          "name": "監控指標",
+          "unit": "metric-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "日誌擷取、保留、查詢與告警"
+      ]
+    },
+    {
+      "capabilityId": "auth",
+      "name": "認證",
+      "description": "管理使用者身份與登入流程。",
+      "requiredWhen": "網站需要登入。",
+      "omitWhen": "無使用者帳號時不需要。",
+      "dependencies": [
+        "sql"
+      ],
+      "meters": [
+        {
+          "id": "active-users",
+          "name": "每月活躍使用者",
+          "unit": "user-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "auth-messaging",
+          "name": "認證簡訊／MFA",
+          "unit": "message",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "活躍使用者、簡訊與企業登入"
+      ]
+    },
+    {
+      "capabilityId": "payments",
+      "name": "外部金流",
+      "description": "以外部服務處理付款。",
+      "requiredWhen": "網站接受線上付款。",
+      "omitWhen": "未收款的網站可省略。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "payment-fees",
+          "name": "外部交易費",
+          "unit": "transaction",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "交易費與退款費用"
+      ]
+    },
+    {
+      "capabilityId": "waf",
+      "name": "WAF",
+      "description": "攔截應用層不合規請求。",
+      "requiredWhen": "依公開 API 或交易的風險要求。",
+      "omitWhen": "先確認需求與代理入口相容性。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "waf-policy",
+          "name": "WAF 規則／政策",
+          "unit": "policy-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "waf-requests",
+          "name": "WAF 請求",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "規則、請求與受管規則集"
+      ]
+    },
+    {
+      "capabilityId": "cache",
+      "name": "受管快取",
+      "description": "快取應用查詢或共享工作資料。",
+      "requiredWhen": "明確要求快取時。",
+      "omitWhen": "靜態 edge 快取與應用快取分開評估。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "cache-hours",
+          "name": "快取運算",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "cache-transfer",
+          "name": "快取傳輸",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "複寫與傳輸"
+      ]
+    },
+    {
+      "capabilityId": "email",
+      "name": "寄信服務",
+      "description": "處理交易或應用發信。",
+      "requiredWhen": "應用需要寄信。",
+      "omitWhen": "連結到既有信箱不需要發信服務。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "email-messages",
+          "name": "寄信量",
+          "unit": "message",
+          "unitQuantity": 1000,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "寄信量與附件流量"
+      ]
+    },
+    {
+      "capabilityId": "worker",
+      "name": "背景工作",
+      "description": "執行工作佇列或排程。",
+      "requiredWhen": "應用需要非同步或長時間任務。",
+      "omitWhen": "無背景任務時可省略。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "worker-runtime",
+          "name": "背景運行時間",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "queue-requests",
+          "name": "佇列請求",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "工作執行時間、佇列與流量"
+      ]
+    },
+    {
+      "capabilityId": "load-balancer",
+      "name": "負載平衡",
+      "description": "引導請求至可用的應用副本。",
+      "requiredWhen": "多副本或多可用區需求。",
+      "omitWhen": "單機直連架構可省略。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "lb-hours",
+          "name": "負載平衡基本費",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "lb-capacity",
+          "name": "負載平衡用量",
+          "unit": "capacity-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "cross-zone",
+          "name": "跨區傳輸",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "資料處理與跨區流量"
+      ]
+    },
+    {
+      "capabilityId": "high-availability",
+      "name": "高可用設計",
+      "description": "預留副本、跨可用區傳輸與容錯。",
+      "requiredWhen": "多可用區或多區域要求。",
+      "omitWhen": "可容忍停機時依需求規劃。",
+      "dependencies": [
+        "load-balancer"
+      ],
+      "meters": [
+        {
+          "id": "ha-runtime",
+          "name": "應用備援",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "ha-database",
+          "name": "資料庫備援",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "ha-failover",
+          "name": "故障轉移",
+          "unit": "site-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "副本、容錯編排、流量"
+      ]
+    },
+    {
+      "capabilityId": "multi-region",
+      "name": "多區域容災",
+      "description": "橫跨區域規劃容災及複寫。",
+      "requiredWhen": "多區域運行需求。",
+      "omitWhen": "單區規劃省略。",
+      "dependencies": [
+        "high-availability"
+      ],
+      "meters": [
+        {
+          "id": "cross-region",
+          "name": "跨區域流量",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "regional-replication",
+          "name": "跨區域複寫",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "failover-dns",
+          "name": "故障轉移 DNS",
+          "unit": "zone-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "複寫、演練及資料駐留"
+      ]
+    },
+    {
+      "capabilityId": "audit",
+      "name": "稽核",
+      "description": "規劃活動稽核紀錄與保留政策。",
+      "requiredWhen": "有稽核要求。",
+      "omitWhen": "未要求時評估平台內建紀錄。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "audit-logs",
+          "name": "稽核日誌",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "保留、歸檔、匯出"
+      ]
+    },
+    {
+      "capabilityId": "ai",
+      "name": "AI／運算",
+      "description": "保留模型用量或 GPU 執行規格。",
+      "requiredWhen": "AI 工作負載。",
+      "omitWhen": "非 AI 專案不用。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "ai-compute",
+          "name": "模型運算",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "ai-requests",
+          "name": "模型用量",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        },
+        {
+          "id": "ai-storage",
+          "name": "模型儲存",
+          "unit": "gb-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "Token、GPU 時數、儲存及流量"
+      ]
+    },
+    {
+      "capabilityId": "orchestration",
+      "name": "容器協調",
+      "description": "規劃 Kubernetes 控制平面與節點。",
+      "requiredWhen": "具有明確 Kubernetes 需求時。",
+      "omitWhen": "普通 Docker 應用可先採受管容器。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "cluster-control",
+          "name": "控制平面",
+          "unit": "cluster-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "cluster-nodes",
+          "name": "工作節點",
+          "unit": "instance-hour",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "cluster-storage",
+          "name": "叢集儲存",
+          "unit": "gib-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "控制平面、節點、磁碟及流量"
+      ]
+    },
+    {
+      "capabilityId": "baas",
+      "name": "後端即服務",
+      "description": "使用平台的認證與資料功能。",
+      "requiredWhen": "JavaScript 使用 BaaS 時。",
+      "omitWhen": "已有完整後端時依需求選配。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "baas-requests",
+          "name": "BaaS 請求",
+          "unit": "request",
+          "unitQuantity": 1000000,
+          "period": "monthly"
+        },
+        {
+          "id": "baas-storage",
+          "name": "BaaS 儲存",
+          "unit": "gib-month",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "baas-egress",
+          "name": "BaaS 出站流量",
+          "unit": "gb",
+          "unitQuantity": 1,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "配額、請求及出站流量"
+      ]
+    },
+    {
+      "capabilityId": "realtime",
+      "name": "即時連線",
+      "description": "保留 WebSocket 或串流連線相關費用。",
+      "requiredWhen": "有長連線或即時資料。",
+      "omitWhen": "短請求型應用可省略。",
+      "dependencies": [],
+      "meters": [
+        {
+          "id": "connection-minutes",
+          "name": "連線分鐘",
+          "unit": "minute",
+          "unitQuantity": 1,
+          "period": "monthly"
+        },
+        {
+          "id": "realtime-messages",
+          "name": "即時訊息",
+          "unit": "message",
+          "unitQuantity": 1000,
+          "period": "monthly"
+        }
+      ],
+      "alternatives": [],
+      "hiddenCosts": [
+        "連線時間、訊息數、流量"
+      ]
+    }
+  ]
+}

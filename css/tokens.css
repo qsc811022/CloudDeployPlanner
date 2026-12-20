@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7fc;
+  --surface: #fff;
+  --surface-tint: #f7f8ff;
+  --ink: #18223b;
+  --muted: #56617b;
+  --soft: #66728b;
+  --line: #dfe4f0;
+  --line-light: #e9edf5;
+  --accent: #4f46df;
+  --accent-hover: #3e35c2;
+  --accent-soft: #eeedff;
+  --navy: #172348;
+  --hero: #111a39;
+  --danger: #a32737;
+  --danger-bg: #fceef0;
+  --warning: #885010;
+  --warning-bg: #fff5dd;
+  --success: #12624e;
+  --success-bg: #e7f7f0;
+  --focus: #685afe;
+  --radius: 14px;
+  --shadow: 0 2px 6px rgb(27 43 79 / .045), 0 12px 28px rgb(27 43 79 / .035);
+  --sidebar: 232px;
+  --font: "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}

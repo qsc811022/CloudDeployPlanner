@@ -1,0 +1,12 @@
+@page { margin: 13mm; }
+body, main { background: white; color: black; padding: 0; }
+.app-shell, .workspace { display: block; }
+.toolbar, .sidebar, .footer, .skip, .toast, .no-print, .actions, button, noscript { display: none !important; }
+.panel, .card, .notice, .tag, th { box-shadow: none; print-color-adjust: exact; }
+.section { margin-top: 13px; }
+.table-scroll, .diagram-scroll { overflow: visible; }
+.wide-table { min-width: 0; }
+.diagram-scroll svg { min-width: 0; }
+td, th { padding: 4px; font-size: 9pt; }
+thead { display: table-header-group; }
+tr, .card, .notice, .metric { break-inside: avoid; }

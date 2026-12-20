@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 426 242" role="img" aria-labelledby="title">
+  <title id="title">靜態架構示意，使用者經 HTTPS 存取靜態主機，並可搭配自訂 DNS</title>
+  <defs>
+    <linearGradient id="card" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#313660"/>
+      <stop offset="1" stop-color="#25254f"/>
+    </linearGradient>
+    <linearGradient id="host" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#5547ad"/>
+      <stop offset="1" stop-color="#342d72"/>
+    </linearGradient>
+  </defs>
+  <rect x="7" y="9" width="410" height="222" rx="17" fill="#131b3b" fill-opacity=".52" stroke="#6e72ad" stroke-opacity=".65"/>
+  <path d="M7 51h410" stroke="#8590c1" stroke-opacity=".32"/>
+  <circle cx="24" cy="30" r="3" fill="#aa9cfd"/>
+  <circle cx="34" cy="30" r="3" fill="#7b78ae"/>
+  <circle cx="44" cy="30" r="3" fill="#5c658e"/>
+  <text x="58" y="34" fill="#d5dbff" font-family="system-ui,sans-serif" font-size="11" font-weight="600">靜態網站架構</text>
+  <path d="M127 112h32m109 0h22" fill="none" stroke="#a396ff" stroke-width="2" stroke-linecap="round"/>
+  <path d="m154 108 5 4-5 4m131-8 5 4-5 4" fill="none" stroke="#bdb0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M213 146v16h71" fill="none" stroke="#8589c3" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="25" y="81" width="102" height="62" rx="9" fill="url(#card)" stroke="#525d91"/>
+  <rect x="159" y="81" width="109" height="62" rx="9" fill="url(#card)" stroke="#7771c1"/>
+  <rect x="290" y="81" width="109" height="62" rx="9" fill="url(#host)" stroke="#a79afc"/>
+  <rect x="34" y="98" width="29" height="29" rx="7" fill="#4a5180"/>
+  <rect x="167" y="98" width="29" height="29" rx="7" fill="#57528c"/>
+  <rect x="299" y="98" width="29" height="29" rx="7" fill="#7a67db"/>
+  <g fill="none" stroke="#f0edff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="41" y="105" width="15" height="13" rx="2"/><path d="M41 109h15m-12 4h4"/>
+    <rect x="175" y="110" width="13" height="10" rx="2"/><path d="M178 110v-3a3.5 3.5 0 0 1 7 0v3m-3.5 4v2"/>
+    <path d="m313.5 104 8 4.5-8 4.5-8-4.5 8-4.5Zm-8 9 8 4.5 8-4.5m-16 4.5 8 4.5 8-4.5"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="10.5" fill="#f8f7ff" font-weight="650">
+    <text x="69" y="110">訪客</text><text x="202" y="110">HTTPS</text><text x="334" y="110">靜態主機</text>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="8.5" fill="#d2d8f7">
+    <text x="69" y="124">Browser</text><text x="202" y="124">TLS</text><text x="334" y="124">HTML / CSS</text>
+  </g>
+  <rect x="284" y="154" width="115" height="29" rx="7" fill="#364066" stroke="#626b9d"/>
+  <text x="297" y="173" fill="#e9edff" font-family="system-ui,sans-serif" font-size="10">DNS · 自訂網域</text>
+  <path d="M27 205h22" stroke="#a396ff" stroke-width="2"/>
+  <path d="M101 205h22" stroke="#9a9fd1" stroke-width="2" stroke-dasharray="4 3"/>
+  <g fill="#cbd4f5" font-family="system-ui,sans-serif" font-size="9">
+    <text x="55" y="208">訪客請求</text><text x="129" y="208">選用元件</text>
+  </g>
+</svg>

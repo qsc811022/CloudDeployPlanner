@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "2.0",
+  "catalogVersion": "demo-20261220",
+  "items": [
+    {
+      "templateId": "static",
+      "name": "靜態託管",
+      "management": "managed",
+      "coreCapabilities": [
+        "static-host",
+        "tls"
+      ]
+    },
+    {
+      "templateId": "vm-single",
+      "name": "單機 Linux VM",
+      "management": "self-managed",
+      "coreCapabilities": [
+        "virtual-machine",
+        "tls",
+        "monitoring"
+      ]
+    },
+    {
+      "templateId": "container-managed",
+      "name": "受管容器",
+      "management": "managed",
+      "coreCapabilities": [
+        "managed-container",
+        "tls",
+        "monitoring"
+      ]
+    },
+    {
+      "templateId": "paas",
+      "name": "受管應用",
+      "management": "managed",
+      "coreCapabilities": [
+        "paas",
+        "tls",
+        "monitoring"
+      ]
+    }
+  ]
+}

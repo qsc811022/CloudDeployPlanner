@@ -1,0 +1,98 @@
+{
+    "schemaVersion":  "2.0",
+    "catalogVersion":  "demo-20261220",
+    "engineCompatibility":  "2.0.0",
+    "publishedAt":  "2026-12-20",
+    "mode":  "demo",
+    "files":  [
+                  {
+                      "path":  "providers.json",
+                      "kind":  "base",
+                      "sha256":  "951bfdcd4152d0df692cbae2857d31e5a23558d2dd158508ce32b0987e4c3888"
+                  },
+                  {
+                      "path":  "regions.json",
+                      "kind":  "base",
+                      "sha256":  "ad43ebf6b4204bd94d49ebf828ec9f8319c20ac8f438e79ac3d2e175916ee614"
+                  },
+                  {
+                      "path":  "capabilities.json",
+                      "kind":  "base",
+                      "sha256":  "fcd3ed21de3de2b63ee4d50b406e49385a90fc2903723221623b53cb974dbfa1"
+                  },
+                  {
+                      "path":  "services.json",
+                      "kind":  "base",
+                      "sha256":  "8ebaf3340700abf3c18c4c7ee31b8ef8c85187c097ad1602d586544ad99dbf16"
+                  },
+                  {
+                      "path":  "templates.json",
+                      "kind":  "base",
+                      "sha256":  "ace69b3844891e3bb6ad10dd64403903493398a238795cd4144f64596d733e18"
+                  },
+                  {
+                      "path":  "rules.json",
+                      "kind":  "base",
+                      "sha256":  "147f2e19eab7bdf75d535a4feff77be6e2cf6a8e4fb45fba6cd054512c05f058"
+                  },
+                  {
+                      "path":  "presets.json",
+                      "kind":  "base",
+                      "sha256":  "99a7671d69ceffa4ac185133ea9b7406758fcdc41f8ff025da06951f4d43f64f"
+                  },
+                  {
+                      "path":  "prices/aws-ap-east-2.json",
+                      "kind":  "prices",
+                      "providerId":  "aws",
+                      "regionId":  "ap-east-2",
+                      "sha256":  "2f3da33e80059d821435cda25bf31f635bf1487b141dbe126d70adfe72ee819a"
+                  },
+                  {
+                      "path":  "prices/gcp-asia-east1.json",
+                      "kind":  "prices",
+                      "providerId":  "gcp",
+                      "regionId":  "asia-east1",
+                      "sha256":  "70996cc57785c45a7d5738c77d8bf2616faed74a2ea84a5d813c97f1aa97cc61"
+                  },
+                  {
+                      "path":  "prices/azure-taiwannorth.json",
+                      "kind":  "prices",
+                      "providerId":  "azure",
+                      "regionId":  "taiwannorth",
+                      "sha256":  "97f7ae1063e740f99096ab2c1c70b8158121f1af8f6a57ed280a42b57d085132"
+                  }
+              ],
+    "coverageByRegion":  [
+                             {
+                                 "providerId":  "aws",
+                                 "regionId":  "ap-east-2",
+                                 "cases":  {
+                                               "static":  "demo",
+                                               "vmSql":  "demo",
+                                               "containerSql":  "demo"
+                                           },
+                                 "officialVerification":  "missing"
+                             },
+                             {
+                                 "providerId":  "gcp",
+                                 "regionId":  "asia-east1",
+                                 "cases":  {
+                                               "static":  "demo",
+                                               "vmSql":  "demo",
+                                               "containerSql":  "demo"
+                                           },
+                                 "officialVerification":  "missing"
+                             },
+                             {
+                                 "providerId":  "azure",
+                                 "regionId":  "taiwannorth",
+                                 "cases":  {
+                                               "static":  "demo",
+                                               "vmSql":  "demo",
+                                               "containerSql":  "demo"
+                                           },
+                                 "officialVerification":  "missing"
+                             }
+                         ],
+    "lastAttempt":  null
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "2.0",
+  "catalogVersion": "demo-20261220",
+  "items": [
+    {
+      "providerId": "aws",
+      "name": "AWS",
+      "homepage": "https://aws.amazon.com/",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "termsUrl": "https://aws.amazon.com/agreement/",
+      "type": "public-cloud",
+      "verification": "reference-only"
+    },
+    {
+      "providerId": "gcp",
+      "name": "Google Cloud",
+      "homepage": "https://cloud.google.com/",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "termsUrl": "https://cloud.google.com/terms",
+      "type": "public-cloud",
+      "verification": "reference-only"
+    },
+    {
+      "providerId": "azure",
+      "name": "Microsoft Azure",
+      "homepage": "https://azure.microsoft.com/",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "termsUrl": "https://www.microsoft.com/licensing/terms/",
+      "type": "public-cloud",
+      "verification": "reference-only"
+    },
+    {
+      "providerId": "github",
+      "name": "GitHub Pages",
+      "homepage": "https://pages.github.com/",
+      "docsUrl": "https://docs.github.com/en/pages",
+      "pricingUrl": "https://github.com/pricing",
+      "termsUrl": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "type": "educational-alternative",
+      "verification": "reference-only"
+    },
+    {
+      "providerId": "cloudflare",
+      "name": "Cloudflare Pages",
+      "homepage": "https://pages.cloudflare.com/",
+      "docsUrl": "https://developers.cloudflare.com/pages/",
+      "pricingUrl": "https://www.cloudflare.com/plans/",
+      "termsUrl": "https://www.cloudflare.com/terms/",
+      "type": "educational-alternative",
+      "verification": "reference-only"
+    },
+    {
+      "providerId": "vercel",
+      "name": "Vercel",
+      "homepage": "https://vercel.com/",
+      "docsUrl": "https://vercel.com/docs",
+      "pricingUrl": "https://vercel.com/pricing",
+      "termsUrl": "https://vercel.com/legal/terms",
+      "type": "educational-alternative",
+      "verification": "reference-only"
+    },
+    {
+      "providerId": "netlify",
+      "name": "Netlify",
+      "homepage": "https://www.netlify.com/",
+      "docsUrl": "https://docs.netlify.com/",
+      "pricingUrl": "https://www.netlify.com/pricing/",
+      "termsUrl": "https://www.netlify.com/legal/terms-of-use/",
+      "type": "educational-alternative",
+      "verification": "reference-only"
+    }
+  ]
+}

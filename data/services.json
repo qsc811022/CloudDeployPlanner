@@ -1,0 +1,916 @@
+{
+  "schemaVersion": "2.0",
+  "catalogVersion": "demo-20261220",
+  "items": [
+    {
+      "serviceId": "aws-static-host",
+      "providerId": "aws",
+      "capabilityId": "static-host",
+      "name": "S3 + CloudFront",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-static-host",
+      "providerId": "gcp",
+      "capabilityId": "static-host",
+      "name": "Cloud Storage + HTTPS Load Balancer",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-static-host",
+      "providerId": "azure",
+      "capabilityId": "static-host",
+      "name": "Azure Static Web Apps",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-tls",
+      "providerId": "aws",
+      "capabilityId": "tls",
+      "name": "CloudFront / ACM",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-tls",
+      "providerId": "gcp",
+      "capabilityId": "tls",
+      "name": "Certificate Manager",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-tls",
+      "providerId": "azure",
+      "capabilityId": "tls",
+      "name": "Azure 受管憑證",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-virtual-machine",
+      "providerId": "aws",
+      "capabilityId": "virtual-machine",
+      "name": "Amazon EC2",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-virtual-machine",
+      "providerId": "gcp",
+      "capabilityId": "virtual-machine",
+      "name": "Compute Engine",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-virtual-machine",
+      "providerId": "azure",
+      "capabilityId": "virtual-machine",
+      "name": "Azure Virtual Machines",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-disk",
+      "providerId": "aws",
+      "capabilityId": "disk",
+      "name": "Amazon EBS",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-disk",
+      "providerId": "gcp",
+      "capabilityId": "disk",
+      "name": "Persistent Disk",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-disk",
+      "providerId": "azure",
+      "capabilityId": "disk",
+      "name": "Azure Managed Disks",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-public-ip",
+      "providerId": "aws",
+      "capabilityId": "public-ip",
+      "name": "Amazon VPC 公網 IPv4",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-public-ip",
+      "providerId": "gcp",
+      "capabilityId": "public-ip",
+      "name": "Google Cloud 外部 IP",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-public-ip",
+      "providerId": "azure",
+      "capabilityId": "public-ip",
+      "name": "Azure Public IP",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-managed-container",
+      "providerId": "aws",
+      "capabilityId": "managed-container",
+      "name": "Amazon ECS on Fargate",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-managed-container",
+      "providerId": "gcp",
+      "capabilityId": "managed-container",
+      "name": "Cloud Run",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-managed-container",
+      "providerId": "azure",
+      "capabilityId": "managed-container",
+      "name": "Azure Container Apps",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-paas",
+      "providerId": "aws",
+      "capabilityId": "paas",
+      "name": "AWS App Runner",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-paas",
+      "providerId": "gcp",
+      "capabilityId": "paas",
+      "name": "App Engine",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-paas",
+      "providerId": "azure",
+      "capabilityId": "paas",
+      "name": "Azure App Service",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-registry",
+      "providerId": "aws",
+      "capabilityId": "registry",
+      "name": "Amazon ECR",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-registry",
+      "providerId": "gcp",
+      "capabilityId": "registry",
+      "name": "Artifact Registry",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-registry",
+      "providerId": "azure",
+      "capabilityId": "registry",
+      "name": "Azure Container Registry",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-ingress",
+      "providerId": "aws",
+      "capabilityId": "ingress",
+      "name": "AWS 應用入口",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-ingress",
+      "providerId": "gcp",
+      "capabilityId": "ingress",
+      "name": "Google Cloud 受管入口",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-ingress",
+      "providerId": "azure",
+      "capabilityId": "ingress",
+      "name": "Azure 受管入口",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-sql",
+      "providerId": "aws",
+      "capabilityId": "sql",
+      "name": "Amazon RDS",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-sql",
+      "providerId": "gcp",
+      "capabilityId": "sql",
+      "name": "Cloud SQL",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-sql",
+      "providerId": "azure",
+      "capabilityId": "sql",
+      "name": "Azure Database for PostgreSQL / MySQL",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-backup",
+      "providerId": "aws",
+      "capabilityId": "backup",
+      "name": "AWS Backup / 快照",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-backup",
+      "providerId": "gcp",
+      "capabilityId": "backup",
+      "name": "Backup and DR / 服務備份",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-backup",
+      "providerId": "azure",
+      "capabilityId": "backup",
+      "name": "Azure Backup / 服務備份",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-private-network",
+      "providerId": "aws",
+      "capabilityId": "private-network",
+      "name": "Amazon VPC",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-private-network",
+      "providerId": "gcp",
+      "capabilityId": "private-network",
+      "name": "Google Cloud VPC",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-private-network",
+      "providerId": "azure",
+      "capabilityId": "private-network",
+      "name": "Azure Virtual Network",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-object-storage",
+      "providerId": "aws",
+      "capabilityId": "object-storage",
+      "name": "Amazon S3",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-object-storage",
+      "providerId": "gcp",
+      "capabilityId": "object-storage",
+      "name": "Cloud Storage",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-object-storage",
+      "providerId": "azure",
+      "capabilityId": "object-storage",
+      "name": "Azure Blob Storage",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-dns",
+      "providerId": "aws",
+      "capabilityId": "dns",
+      "name": "Amazon Route 53",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-dns",
+      "providerId": "gcp",
+      "capabilityId": "dns",
+      "name": "Cloud DNS",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-dns",
+      "providerId": "azure",
+      "capabilityId": "dns",
+      "name": "Azure DNS",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-monitoring",
+      "providerId": "aws",
+      "capabilityId": "monitoring",
+      "name": "Amazon CloudWatch",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-monitoring",
+      "providerId": "gcp",
+      "capabilityId": "monitoring",
+      "name": "Cloud Monitoring / Cloud Logging",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-monitoring",
+      "providerId": "azure",
+      "capabilityId": "monitoring",
+      "name": "Azure Monitor / Log Analytics",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-auth",
+      "providerId": "aws",
+      "capabilityId": "auth",
+      "name": "Amazon Cognito",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-auth",
+      "providerId": "gcp",
+      "capabilityId": "auth",
+      "name": "Identity Platform",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-auth",
+      "providerId": "azure",
+      "capabilityId": "auth",
+      "name": "Microsoft Entra External ID",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-payments",
+      "providerId": "aws",
+      "capabilityId": "payments",
+      "name": "外部金流",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-payments",
+      "providerId": "gcp",
+      "capabilityId": "payments",
+      "name": "外部金流",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-payments",
+      "providerId": "azure",
+      "capabilityId": "payments",
+      "name": "外部金流",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-waf",
+      "providerId": "aws",
+      "capabilityId": "waf",
+      "name": "AWS WAF",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-waf",
+      "providerId": "gcp",
+      "capabilityId": "waf",
+      "name": "Cloud Armor",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-waf",
+      "providerId": "azure",
+      "capabilityId": "waf",
+      "name": "Azure WAF",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-cache",
+      "providerId": "aws",
+      "capabilityId": "cache",
+      "name": "Amazon ElastiCache",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-cache",
+      "providerId": "gcp",
+      "capabilityId": "cache",
+      "name": "Memorystore",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-cache",
+      "providerId": "azure",
+      "capabilityId": "cache",
+      "name": "Azure Managed Redis",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-email",
+      "providerId": "aws",
+      "capabilityId": "email",
+      "name": "Amazon SES",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-email",
+      "providerId": "gcp",
+      "capabilityId": "email",
+      "name": "外部 Email 服務",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-email",
+      "providerId": "azure",
+      "capabilityId": "email",
+      "name": "Azure Communication Services",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-worker",
+      "providerId": "aws",
+      "capabilityId": "worker",
+      "name": "Amazon SQS / Worker",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-worker",
+      "providerId": "gcp",
+      "capabilityId": "worker",
+      "name": "Cloud Tasks / Worker",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-worker",
+      "providerId": "azure",
+      "capabilityId": "worker",
+      "name": "Azure Service Bus / Worker",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-load-balancer",
+      "providerId": "aws",
+      "capabilityId": "load-balancer",
+      "name": "Elastic Load Balancing",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-load-balancer",
+      "providerId": "gcp",
+      "capabilityId": "load-balancer",
+      "name": "Cloud Load Balancing",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-load-balancer",
+      "providerId": "azure",
+      "capabilityId": "load-balancer",
+      "name": "Azure Load Balancer",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-high-availability",
+      "providerId": "aws",
+      "capabilityId": "high-availability",
+      "name": "AWS 多可用區設計",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-high-availability",
+      "providerId": "gcp",
+      "capabilityId": "high-availability",
+      "name": "Google Cloud 多可用區設計",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-high-availability",
+      "providerId": "azure",
+      "capabilityId": "high-availability",
+      "name": "Azure 可用性區域設計",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-multi-region",
+      "providerId": "aws",
+      "capabilityId": "multi-region",
+      "name": "AWS 多區域設計",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-multi-region",
+      "providerId": "gcp",
+      "capabilityId": "multi-region",
+      "name": "Google Cloud 多區域設計",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-multi-region",
+      "providerId": "azure",
+      "capabilityId": "multi-region",
+      "name": "Azure 多區域設計",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-audit",
+      "providerId": "aws",
+      "capabilityId": "audit",
+      "name": "AWS CloudTrail",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-audit",
+      "providerId": "gcp",
+      "capabilityId": "audit",
+      "name": "Cloud Audit Logs",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-audit",
+      "providerId": "azure",
+      "capabilityId": "audit",
+      "name": "Azure Activity Log",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-ai",
+      "providerId": "aws",
+      "capabilityId": "ai",
+      "name": "Amazon Bedrock / EC2 GPU",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-ai",
+      "providerId": "gcp",
+      "capabilityId": "ai",
+      "name": "Vertex AI / Compute Engine GPU",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-ai",
+      "providerId": "azure",
+      "capabilityId": "ai",
+      "name": "Azure AI / GPU VMs",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-orchestration",
+      "providerId": "aws",
+      "capabilityId": "orchestration",
+      "name": "Amazon EKS",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-orchestration",
+      "providerId": "gcp",
+      "capabilityId": "orchestration",
+      "name": "GKE",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-orchestration",
+      "providerId": "azure",
+      "capabilityId": "orchestration",
+      "name": "AKS",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-baas",
+      "providerId": "aws",
+      "capabilityId": "baas",
+      "name": "外部 BaaS",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-baas",
+      "providerId": "gcp",
+      "capabilityId": "baas",
+      "name": "Firebase",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-baas",
+      "providerId": "azure",
+      "capabilityId": "baas",
+      "name": "外部 BaaS",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "aws-realtime",
+      "providerId": "aws",
+      "capabilityId": "realtime",
+      "name": "AWS 長連線設計",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "pricingUrl": "https://aws.amazon.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "gcp-realtime",
+      "providerId": "gcp",
+      "capabilityId": "realtime",
+      "name": "Google Cloud 長連線設計",
+      "docsUrl": "https://docs.cloud.google.com/",
+      "pricingUrl": "https://cloud.google.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "azure-realtime",
+      "providerId": "azure",
+      "capabilityId": "realtime",
+      "name": "Azure 長連線設計",
+      "docsUrl": "https://learn.microsoft.com/azure/",
+      "pricingUrl": "https://azure.microsoft.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "github-static-host",
+      "providerId": "github",
+      "capabilityId": "static-host",
+      "name": "GitHub Pages",
+      "docsUrl": "https://docs.github.com/en/pages",
+      "pricingUrl": "https://github.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "cloudflare-static-host",
+      "providerId": "cloudflare",
+      "capabilityId": "static-host",
+      "name": "Cloudflare Pages",
+      "docsUrl": "https://developers.cloudflare.com/pages/",
+      "pricingUrl": "https://www.cloudflare.com/plans/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "vercel-static-host",
+      "providerId": "vercel",
+      "capabilityId": "static-host",
+      "name": "Vercel",
+      "docsUrl": "https://vercel.com/docs",
+      "pricingUrl": "https://vercel.com/pricing",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "serviceId": "netlify-static-host",
+      "providerId": "netlify",
+      "capabilityId": "static-host",
+      "name": "Netlify",
+      "docsUrl": "https://docs.netlify.com/",
+      "pricingUrl": "https://www.netlify.com/pricing/",
+      "verifiedAt": null,
+      "lifecycle": "unknown"
+    }
+  ]
+}

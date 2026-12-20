@@ -1,0 +1,2 @@
+# The catalog manifest checks the exact bytes of each JSON file.
+data/**/*.json text eol=lf

@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "2.0",
+  "catalogVersion": "demo-20261220",
+  "items": [
+    {
+      "providerId": "aws",
+      "regionId": "ap-east-2",
+      "countryCode": "TW",
+      "location": "台北",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://aws.amazon.com/blogs/aws/now-open-aws-asia-pacific-taipei-region/",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "aws",
+      "regionId": "ap-northeast-1",
+      "countryCode": "JP",
+      "location": "東京",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "aws",
+      "regionId": "ap-northeast-3",
+      "countryCode": "JP",
+      "location": "大阪",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "aws",
+      "regionId": "ap-southeast-1",
+      "countryCode": "SG",
+      "location": "新加坡",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "aws",
+      "regionId": "ap-east-1",
+      "countryCode": "HK",
+      "location": "香港",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "aws",
+      "regionId": "ap-northeast-2",
+      "countryCode": "KR",
+      "location": "首爾",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "aws",
+      "regionId": "us-east-1",
+      "countryCode": "US",
+      "location": "維吉尼亞北部",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "gcp",
+      "regionId": "asia-east1",
+      "countryCode": "TW",
+      "location": "彰化",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://docs.cloud.google.com/compute/docs/regions-zones",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "gcp",
+      "regionId": "asia-northeast1",
+      "countryCode": "JP",
+      "location": "東京",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://docs.cloud.google.com/compute/docs/regions-zones",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "gcp",
+      "regionId": "asia-northeast2",
+      "countryCode": "JP",
+      "location": "大阪",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://docs.cloud.google.com/compute/docs/regions-zones",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "gcp",
+      "regionId": "asia-southeast1",
+      "countryCode": "SG",
+      "location": "新加坡",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://docs.cloud.google.com/compute/docs/regions-zones",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "gcp",
+      "regionId": "asia-east2",
+      "countryCode": "HK",
+      "location": "香港",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://docs.cloud.google.com/compute/docs/regions-zones",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "gcp",
+      "regionId": "asia-northeast3",
+      "countryCode": "KR",
+      "location": "首爾",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://docs.cloud.google.com/compute/docs/regions-zones",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "gcp",
+      "regionId": "us-central1",
+      "countryCode": "US",
+      "location": "愛荷華",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://docs.cloud.google.com/compute/docs/regions-zones",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "azure",
+      "regionId": "taiwannorth",
+      "countryCode": "TW",
+      "location": "台灣北部",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "azure",
+      "regionId": "taiwannorthwest",
+      "countryCode": "TW",
+      "location": "台灣西北部",
+      "availabilityStatus": "restricted",
+      "zoneCount": null,
+      "source": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "azure",
+      "regionId": "japaneast",
+      "countryCode": "JP",
+      "location": "日本東部",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "azure",
+      "regionId": "japanwest",
+      "countryCode": "JP",
+      "location": "日本西部",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "azure",
+      "regionId": "southeastasia",
+      "countryCode": "SG",
+      "location": "新加坡",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "azure",
+      "regionId": "eastasia",
+      "countryCode": "HK",
+      "location": "香港",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "azure",
+      "regionId": "koreacentral",
+      "countryCode": "KR",
+      "location": "首爾",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+      "verifiedAt": null
+    },
+    {
+      "providerId": "azure",
+      "regionId": "eastus",
+      "countryCode": "US",
+      "location": "美國東部",
+      "availabilityStatus": "unknown",
+      "zoneCount": null,
+      "source": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+      "verifiedAt": null
+    }
+  ]
+}

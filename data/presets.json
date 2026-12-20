@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "2.0",
+  "catalogVersion": "demo-20261220",
+  "items": [
+    {
+      "presetId": "portfolio",
+      "name": "個人作品集",
+      "category": "靜態網站",
+      "description": "依作品集範例規劃 HTML/CSS/JS 與 HTTPS。",
+      "defaults": {
+        "projectType": "static",
+        "stack": [
+          "html-js"
+        ],
+        "pageviews": 10000,
+        "pageSizeMB": 0.7,
+        "storageGB": 2
+      }
+    },
+    {
+      "presetId": "showcase",
+      "name": "公司展示／餐廳菜單",
+      "category": "靜態網站",
+      "description": "以純展示頁、菜單與聯絡連結開始。",
+      "defaults": {
+        "projectType": "static",
+        "stack": [
+          "html-js"
+        ],
+        "pageviews": 50000,
+        "pageSizeMB": 1,
+        "storageGB": 5,
+        "staticRequestCount": 200000,
+        "originTransferGB": 10
+      }
+    },
+    {
+      "presetId": "wordpress",
+      "name": "內容網站",
+      "category": "WordPress",
+      "description": "規劃 PHP、持久上傳、SQL 與備份。",
+      "defaults": {
+        "projectType": "cms",
+        "stack": [
+          "php"
+        ],
+        "pageviews": 100000,
+        "pageSizeMB": 1.2,
+        "storageGB": 10,
+        "vmCount": 1,
+        "vmHours": 730,
+        "diskGiB": 25,
+        "dbGiB": 20,
+        "dbHours": 730,
+        "databaseEngine": "mysql",
+        "features": {
+          "database": true,
+          "uploads": true
+        }
+      }
+    },
+    {
+      "presetId": "membership",
+      "name": "會員預約系統",
+      "category": "Web / API",
+      "description": "規劃登入、API、SQL 與監控。",
+      "defaults": {
+        "projectType": "membership",
+        "stack": [
+          "node"
+        ],
+        "pageviews": 100000,
+        "pageSizeMB": 1,
+        "apiRequests": 300000,
+        "apiResponseKB": 10,
+        "apiIncludedInPages": false,
+        "vmCount": 1,
+        "vmHours": 730,
+        "diskGiB": 25,
+        "dbGiB": 20,
+        "dbHours": 730,
+        "features": {
+          "auth": true,
+          "database": true
+        }
+      }
+    },
+    {
+      "presetId": "commerce",
+      "name": "中小電商",
+      "category": "Web / API",
+      "description": "規劃交易、會員、備份及外部金流。",
+      "defaults": {
+        "projectType": "commerce",
+        "stack": [
+          "node"
+        ],
+        "pageviews": 200000,
+        "pageSizeMB": 1,
+        "apiRequests": 1000000,
+        "storageGB": 100,
+        "dbGiB": 50,
+        "dbHours": 730,
+        "purpose": "commercial",
+        "features": {
+          "transactions": true,
+          "auth": true,
+          "database": true,
+          "uploads": true
+        }
+      }
+    },
+    {
+      "presetId": "fastapi",
+      "name": "低頻 FastAPI",
+      "category": "受管容器",
+      "description": "用低頻 API 與容器的示範負載起步。",
+      "defaults": {
+        "projectType": "api",
+        "stack": [
+          "python",
+          "docker"
+        ],
+        "pageviews": 0,
+        "apiRequests": 100000,
+        "avgDurationMs": 200,
+        "apiResponseKB": 8,
+        "containerVcpu": 1,
+        "containerRamGiB": 1,
+        "apiIncludedInPages": false
+      }
+    },
+    {
+      "presetId": "ha",
+      "name": "企業高可用",
+      "category": "多可用區",
+      "description": "先列出跨可用區與資料容錯需求。",
+      "defaults": {
+        "projectType": "internal",
+        "stack": [
+          "node",
+          "docker"
+        ],
+        "availability": "multi-zone",
+        "downtimeAllowed": false,
+        "features": {
+          "database": true,
+          "privateNetwork": true,
+          "audit": true
+        }
+      }
+    },
+    {
+      "presetId": "ai-chatbot",
+      "name": "AI Chatbot",
+      "category": "待確認",
+      "description": "列出應用後端、模型及資料流費項。",
+      "defaults": {
+        "projectType": "ai",
+        "stack": [
+          "python"
+        ],
+        "features": {
+          "serverRuntime": true,
+          "monitoring": true
+        }
+      }
+    },
+    {
+      "presetId": "gpu",
+      "name": "自架推論",
+      "category": "待確認",
+      "description": "先規劃硬體及容量驗證項。",
+      "defaults": {
+        "projectType": "ai",
+        "stack": [
+          "docker",
+          "python"
+        ],
+        "management": "self-managed",
+        "features": {
+          "serverRuntime": true,
+          "monitoring": true
+        }
+      }
+    }
+  ]
+}

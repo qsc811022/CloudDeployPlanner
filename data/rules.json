@@ -1,0 +1,394 @@
+{
+  "schemaVersion": "2.0",
+  "catalogVersion": "demo-20261220",
+  "items": [
+    {
+      "ruleId": "R001",
+      "priority": 100,
+      "when": {
+        "field": "derived.runtime",
+        "op": "eq",
+        "value": false
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "static-host"
+        },
+        {
+          "action": "deny",
+          "capabilityId": "virtual-machine"
+        }
+      ],
+      "reason": "純靜態需求可直接託管靜態檔案。"
+    },
+    {
+      "ruleId": "R002",
+      "priority": 10,
+      "when": {
+        "field": "derived.runtime",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "deny",
+          "capabilityId": "static-host"
+        }
+      ],
+      "reason": "動態堆疊或功能需要可執行的應用環境。"
+    },
+    {
+      "ruleId": "R003",
+      "priority": 30,
+      "when": {
+        "field": "derived.auth",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "auth"
+        }
+      ],
+      "reason": "登入需要認證及持久的使用者資料。"
+    },
+    {
+      "ruleId": "R004",
+      "priority": 30,
+      "when": {
+        "field": "derived.transactions",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "sql"
+        },
+        {
+          "action": "require",
+          "capabilityId": "tls"
+        },
+        {
+          "action": "require",
+          "capabilityId": "backup"
+        },
+        {
+          "action": "require",
+          "capabilityId": "payments"
+        }
+      ],
+      "reason": "交易需要 HTTPS、持久交易資料、備份及外部金流。"
+    },
+    {
+      "ruleId": "R005",
+      "priority": 30,
+      "when": {
+        "field": "derived.uploads",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "object-storage"
+        }
+      ],
+      "reason": "上傳的檔案須獨立於應用副本保存。"
+    },
+    {
+      "ruleId": "R006",
+      "priority": 30,
+      "when": {
+        "field": "derived.sql",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "sql"
+        }
+      ],
+      "reason": "持久的關聯式資料需要選擇適合的 SQL 引擎。"
+    },
+    {
+      "ruleId": "R007",
+      "priority": 20,
+      "when": {
+        "field": "projectType",
+        "op": "eq",
+        "value": "api"
+      },
+      "effects": [
+        {
+          "action": "deny",
+          "capabilityId": "static-host"
+        }
+      ],
+      "reason": "API 需要應用程式執行環境與獨立的請求用量。"
+    },
+    {
+      "ruleId": "R008",
+      "priority": 20,
+      "when": {
+        "field": "downtimeAllowed",
+        "op": "eq",
+        "value": false
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "high-availability"
+        }
+      ],
+      "reason": "不可停機需求須規劃故障容錯。"
+    },
+    {
+      "ruleId": "R009",
+      "priority": 20,
+      "when": {
+        "field": "availability",
+        "op": "eq",
+        "value": "multi-zone"
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "high-availability"
+        }
+      ],
+      "reason": "多可用區需要跨區副本及入口容錯。"
+    },
+    {
+      "ruleId": "R010",
+      "priority": 20,
+      "when": {
+        "field": "availability",
+        "op": "eq",
+        "value": "multi-region"
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "multi-region"
+        }
+      ],
+      "reason": "多區域需要額外的跨區流量、複寫與容災費用。"
+    },
+    {
+      "ruleId": "R011",
+      "priority": 30,
+      "when": {
+        "field": "features.privateNetwork",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "private-network"
+        }
+      ],
+      "reason": "指定網路隔離需要私網配置。"
+    },
+    {
+      "ruleId": "R012",
+      "priority": 40,
+      "when": {
+        "field": "features.domain",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "dns"
+        },
+        {
+          "action": "require",
+          "capabilityId": "tls"
+        }
+      ],
+      "reason": "自訂網域需要 DNS 與 HTTPS。"
+    },
+    {
+      "ruleId": "R013",
+      "priority": 30,
+      "when": {
+        "field": "features.waf",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "waf"
+        }
+      ],
+      "reason": "依指定的安全條件納入 WAF。"
+    },
+    {
+      "ruleId": "R014",
+      "priority": 30,
+      "when": {
+        "field": "features.backup",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "backup"
+        }
+      ],
+      "reason": "依指定的資料保留需求加入備份。"
+    },
+    {
+      "ruleId": "R015",
+      "priority": 30,
+      "when": {
+        "field": "features.cache",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "cache"
+        }
+      ],
+      "reason": "明確的快取需求必須估計容量及流量。"
+    },
+    {
+      "ruleId": "R016",
+      "priority": 20,
+      "when": {
+        "field": "features.realtime",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "realtime"
+        }
+      ],
+      "reason": "長連線的時間、限制和費用須核對。"
+    },
+    {
+      "ruleId": "R018",
+      "priority": 20,
+      "when": {
+        "field": "derived.kubernetes",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "orchestration"
+        }
+      ],
+      "reason": "明確 Kubernetes 需求必須列出控制平面、節點和磁碟。"
+    },
+    {
+      "ruleId": "R019",
+      "priority": 20,
+      "when": {
+        "field": "projectType",
+        "op": "eq",
+        "value": "ai"
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "ai"
+        }
+      ],
+      "reason": "模型或 GPU 工作負載的價格與容量需要獨立核對。"
+    },
+    {
+      "ruleId": "R027",
+      "priority": 30,
+      "when": {
+        "field": "features.email",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "email"
+        }
+      ],
+      "reason": "已要求寄信，須計入訊息用量。"
+    },
+    {
+      "ruleId": "R028",
+      "priority": 30,
+      "when": {
+        "field": "features.jobs",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "worker"
+        }
+      ],
+      "reason": "已要求背景任務，須計入工作時間與佇列。"
+    },
+    {
+      "ruleId": "R029",
+      "priority": 30,
+      "when": {
+        "field": "features.monitoring",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "monitoring"
+        }
+      ],
+      "reason": "已要求監控，須計入擷取、保留與指標。"
+    },
+    {
+      "ruleId": "R030",
+      "priority": 30,
+      "when": {
+        "field": "features.audit",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "audit"
+        }
+      ],
+      "reason": "已要求稽核，須計入稽核日誌。"
+    },
+    {
+      "ruleId": "R031",
+      "priority": 30,
+      "when": {
+        "field": "derived.baas",
+        "op": "eq",
+        "value": true
+      },
+      "effects": [
+        {
+          "action": "require",
+          "capabilityId": "baas"
+        }
+      ],
+      "reason": "BaaS 的認證、儲存及流量配額需要核對。"
+    }
+  ]
+}

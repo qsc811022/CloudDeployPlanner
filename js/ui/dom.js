@@ -1,3 +1,5 @@
+import { intlLocale } from '../i18n.js';
+
 const PATHS = {
   home: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm6 11v-7h6v7',
   compass: 'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0zM16 8l-2 6-6 2 2-6 6-2z',
@@ -76,10 +78,10 @@ export const panel = (title, ...items) => h('section', { class: 'panel stack' },
 export const empty = (title, description) => panel(title, h('p', {}, description), h('div', { class: 'actions' },
   link('開始規劃', '/planner', 'primary', 'compass'), link('自訂試算', '/calculator', '', 'calculator')));
 export const money = (amount, options) => amount === null || amount === undefined ? '待補資料' :
-  new Intl.NumberFormat('zh-TW', { style: 'currency', currency: options.currency, currencyDisplay: 'code',
+  new Intl.NumberFormat(intlLocale(), { style: 'currency', currency: options.currency, currencyDisplay: 'code',
     maximumFractionDigits: options.currency === 'TWD' ? 0 : 2,
   }).format(options.currency === 'TWD' ? amount * Number(options.fx.usdToTwd) : amount);
-export const number = (value) => value == null ? '未知' : new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 6 }).format(value);
+export const number = (value) => value == null ? '未知' : new Intl.NumberFormat(intlLocale(), { maximumFractionDigits: 6 }).format(value);
 export const rows = (entries) => h('dl', { class: 'data-list' },
   entries.map(([key, value]) => [h('dt', {}, key), h('dd', {}, value)]));
 export function table(headers, entries, wide = false, label = '資料明細') {

@@ -6,11 +6,12 @@ import { AVAILABILITY, isDecimal, isNumber, PROJECT_TYPES, STACKS, WORKLOAD } fr
 import { makeSVG, renderDiagram } from './diagram.js';
 import { button, empty, external, field, h, heading, link, money, notice, number, panel, rows, select, table, tag } from './dom.js';
 import { noArchitecture } from './wizard.js';
+import { intlLocale } from '../i18n.js';
 
 const PERIODS = { monthly: '每月', annual: '每年', 'one-time': '一次性' };
 const PROVIDERS = { aws: 'AWS', gcp: 'Google Cloud', azure: 'Microsoft Azure', manual: '自訂試算' };
-const DATE_FORMAT = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', dateStyle: 'medium' });
-const dateLabel = (value) => value ? DATE_FORMAT.format(new Date(value)) : '未驗證';
+const dateLabel = (value) => value ? new Intl.DateTimeFormat(intlLocale(), { timeZone: 'Asia/Taipei', dateStyle: 'medium' })
+  .format(new Date(value)) : '未驗證';
 let comparisonScope = 'monthly-recurring';
 let comparisonMode = 'all';
 

@@ -3,6 +3,7 @@ import { dispatch, getState, refreshCatalog, subscribe } from './state.js';
 import { downloadText, makeJSON } from './infra/export.js';
 import { restorePlan, snapshotPlan } from './infra/plan.js';
 import { h, icon, notice } from './ui/dom.js';
+import { getLocale, observe, onLocaleChange, restoreTree, setLocale, t, translateTree } from './i18n.js';
 import { renderHome, renderWizard } from './ui/wizard.js';
 import { renderArchitecture, renderCalculator, renderCompare, renderReport } from './ui/results.js';
 import { renderRegions, renderServices } from './ui/resources.js';
@@ -34,16 +35,16 @@ function guard(action) {
 function showMenu(visible) {
   sidebar.classList.toggle('open', visible);
   menu.setAttribute('aria-expanded', String(visible));
-  menu.setAttribute('aria-label', visible ? '關閉導覽' : '開啟導覽');
+  menu.setAttribute('aria-label', t(visible ? '關閉導覽' : '開啟導覽'));
 }
 
 function open(raw, isSaved = true) {
-  if (getState().dirty && !confirm('目前草稿尚未儲存，確定開啟其他方案？')) return;
+  if (getState().dirty && !confirm(t('目前草稿尚未儲存，確定開啟其他方案？'))) return;
   guard(() => {
     const restored = restorePlan(raw);
     dispatch({ type: 'RESTORE', restored, saved: isSaved });
     navigate(raw.architecture.mode === 'manual' ? '/calculator' : '/architecture');
-    toast(isSaved ? '已開啟本機方案，並以快照重算。' : '已開啟匯入的方案，尚可另存到本機。');
+    toast(t(isSaved ? '已開啟本機方案，並以快照重算。' : '已開啟匯入的方案，尚可另存到本機。'));
   });
 }
 
@@ -55,12 +56,12 @@ const actions = {
     else if (getState().catalogStatus === 'error') toast(getState().catalogError);
   },
   applyPreset(preset) {
-    if (getState().dirty && !confirm('套用範本會替換目前草稿。確定套用？')) return;
+    if (getState().dirty && !confirm(t('套用範本會替換目前草稿。確定套用？'))) return;
     dispatch({ type: 'PRESET', preset });
     navigate('/planner/step/1');
   },
   newPlan() {
-    if (getState().dirty && !confirm('目前草稿尚未儲存，確定建立新方案？')) return;
+    if (getState().dirty && !confirm(t('目前草稿尚未儲存，確定建立新方案？'))) return;
     dispatch({ type: 'NEW' });
     navigate('/planner/step/1');
   },
@@ -68,7 +69,7 @@ const actions = {
     const state = getState();
     if (id === state.active?.architecture.candidateId) return true;
     if ((state.overrides.length || state.custom.length) &&
-      !confirm('此架構有自訂用量或費項。切換候選會移除本次試算中的自訂內容，確定切換？')) {
+      !confirm(t('此架構有自訂用量或費項。切換候選會移除本次試算中的自訂內容，確定切換？'))) {
       render(state);
       return false;
     }
@@ -124,7 +125,7 @@ function renderShell(state) {
   byId('footer').replaceChildren(h('div', { class: 'footer-inner' },
     h('span', {}, 'CloudDeploy Planner · 瀏覽器內計算'),
     h('span', {}, '教育示範資料 · 實際費率依供應商與用量')));
-  document.title = page === '/' ? 'CloudDeploy Planner' : `${label} · CloudDeploy Planner`;
+  document.title = page === '/' ? 'CloudDeploy Planner' : `${t(label)} · CloudDeploy Planner`;
 }
 
 function setRoute() {
@@ -146,6 +147,22 @@ document.addEventListener('keydown', (event) => {
     menu.focus();
   }
 });
+function applyLocale(locale) {
+  document.documentElement.lang = locale;
+  byId('toolbar-locale').value = locale;
+  for (const root of [document.head, document.body]) {
+    if (locale === 'en') translateTree(root);
+    else restoreTree(root);
+  }
+}
+
+byId('toolbar-locale').addEventListener('change', (event) => setLocale(event.target.value));
+onLocaleChange((locale) => {
+  applyLocale(locale);
+  render(getState());
+});
+applyLocale(getLocale());
+observe(document.body);
 byId('toolbar-currency').addEventListener('change', (event) => guard(() =>
   dispatch({ type: 'OPTIONS', options: { ...getState().options, currency: event.target.value } })));
 window.addEventListener('hashchange', setRoute);

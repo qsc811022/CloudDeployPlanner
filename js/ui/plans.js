@@ -4,8 +4,10 @@ import { readPlanJSON, restorePlan, snapshotPlan } from '../infra/plan.js';
 import { storage } from '../infra/storage.js';
 import { isDecimal, validateOptions } from '../core/validate.js';
 import { button, field, h, heading, link, notice, panel, rows, select, tag } from './dom.js';
+import { getLocale, intlLocale, LOCALES, setLocale, t } from '../i18n.js';
 
-const dateFormat = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', dateStyle: 'medium', timeStyle: 'short' });
+const formatDate = (value) => new Intl.DateTimeFormat(intlLocale(), { timeZone: 'Asia/Taipei', dateStyle: 'medium', timeStyle: 'short' })
+  .format(new Date(value));
 
 export function savedPlans() {
   const read = storage.listPlans();
@@ -45,7 +47,7 @@ export function renderPlans(state, actions) {
       });
     },
   } },
-  field('方案名稱', h('input', { name: 'title', maxLength: 80, required: true, value: state.title })),
+  field('方案名稱', h('input', { name: 'title', maxLength: 80, required: true, value: t(state.title) })),
   h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'button primary' }, state.activePlanId ? '更新本機方案' : '保存目前方案'),
     button('下載目前 JSON', actions.exportActive, '', 'report'))) : h('p', {}, '生成架構或建立一份自訂試算後，即可保存目前結果。');
 
@@ -80,7 +82,7 @@ export function renderPlans(state, actions) {
         list.ok && list.value.length === 0 && h('p', {}, '目前沒有保存的方案。'),
         list.ok && list.value.length > 0 && list.value.map((plan) => h('article', { class: 'card stack-tight' },
           h('div', { class: 'inline spread' }, h('h3', {}, plan.title), tag(plan.mode === 'demo' ? 'demo' : 'user')),
-          h('p', { class: 'small' }, `${plan.architecture.name} · ${dateFormat.format(new Date(plan.updatedAt))} · ${plan.catalogVersion}`),
+          h('p', { class: 'small' }, `${plan.architecture.name} · ${formatDate(plan.updatedAt)} · ${plan.catalogVersion}`),
           h('div', { class: 'actions' },
             button('開啟', () => actions.open(plan), 'compact primary'),
             button('複製', () => {
@@ -92,7 +94,7 @@ export function renderPlans(state, actions) {
             }, 'compact'),
             button('下載', () => downloadText(`${plan.title.slice(0, 70)}.json`, makeJSON(plan), 'application/json'), 'compact'),
             button('刪除', () => {
-              if (!confirm(`刪除本機方案「${plan.title}」？`)) return;
+              if (!confirm(t(`刪除本機方案「${plan.title}」？`))) return;
               const result = storage.removePlan(plan.planId);
               if (!result.ok) feedback.replaceChildren(notice(result.error, 'error'));
               else {
@@ -149,13 +151,14 @@ export function renderSettings(state, actions) {
     heading('設定', '調整顯示幣別、估價日期及本機偏好。'),
     h('div', { class: 'stack' }, panel('幣別、稅率與計價期間', form),
       panel('語言與資料目錄', rows([
-        ['語言', '繁體中文（英文介面規劃於 P1）'], ['計價模式', '隨需 · USD 基準'],
+        ['介面語言', h('span', { 'data-i18n-skip': '' }, select(LOCALES, getLocale(), setLocale, { 'aria-label': 'Language / 語言' }))],
+        ['計價模式', '隨需 · USD 基準'],
         ['資料目錄版本', state.catalogVersion ?? '尚未載入'], ['示範資料日期', state.catalog?.publishedAt ?? '未知'],
         ['目前價格快照', state.pricingCatalog?.catalogVersion ?? '尚未計價'],
       ]), h('div', { class: 'actions' }, button('重新載入目錄', actions.refresh, 'compact'), link('檢視或覆寫費用', '/calculator', 'compact'))),
       panel('本機資料', h('p', {}, '可下載保存的方案，再移除此瀏覽器中的 CloudDeploy 資料。'),
         button('清除本機方案及設定', () => {
-          if (!confirm('清除此瀏覽器中的所有 CloudDeploy 方案與偏好？')) return;
+          if (!confirm(t('清除此瀏覽器中的所有 CloudDeploy 方案與偏好？'))) return;
           const result = storage.clearProjectData();
           if (result.ok) {
             dispatch({ type: 'RESET_SETTINGS' });

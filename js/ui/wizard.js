@@ -1,6 +1,7 @@
 import { AVAILABILITY, COUNTRIES, FEATURES, MANAGEMENT, PROJECT_TYPES, STACKS, WORKLOAD, validateRequirements } from '../core/validate.js';
 import { dispatch, generate, getState } from '../state.js';
 import { navigate } from '../router.js';
+import { isEnglish } from '../i18n.js';
 import { button, check, empty, field, h, heading, link, money, notice, number, panel, rows, select, tag } from './dom.js';
 
 const STEPS = [
@@ -213,7 +214,7 @@ export function renderHome(state, actions) {
         h('div', { class: 'actions' }, link('開始規劃', '/planner', 'primary', 'arrow'),
           link('快速試算', '/calculator', 'secondary', 'calculator')),
         tag('demo', '教育示範 · 費率為測試假設')),
-      h('img', { class: 'hero-visual', src: './assets/icons/architecture-preview.svg', width: 426, height: 242,
+      h('img', { class: 'hero-visual', src: isEnglish() ? './assets/icons/architecture-preview.en.svg' : './assets/icons/architecture-preview.svg', width: 426, height: 242,
         alt: '靜態架構範例：訪客經由 HTTPS 連至靜態主機，可選用 DNS。' })),
     h('section', { class: 'section' },
       h('div', { class: 'section-head' },

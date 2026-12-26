@@ -1,9 +1,11 @@
+import { t } from '../i18n.js';
+
 export const makeJSON = (plan) => JSON.stringify(plan, null, 2);
 
 function csvCell(value) {
   if (value == null) return '';
   if (typeof value === 'number') return String(value);
-  const original = String(value);
+  const original = t(String(value));
   const checked = original.trimStart();
   const safe = /^[=+\-@\x00-\x1f\x7f]/.test(checked) || /^[\t\r\n]/.test(original) ? `'${original}` : original;
   return `"${safe.replaceAll('"', '""')}"`;

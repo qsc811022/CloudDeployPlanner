@@ -1,6 +1,7 @@
 import { foundationCases } from './unit/foundation.js';
 import { pricingCases } from './golden/pricing.js';
 import { plannerCases } from './unit/planner.js';
+import { i18nCases } from './unit/i18n.js';
 
 const cases = [];
 function test(name, run) { cases.push({ name, run }); }
@@ -38,6 +39,7 @@ const assert = { equal, near, throws, loadData };
 foundationCases(test, assert);
 pricingCases(test, assert);
 plannerCases(test, assert);
+i18nCases(test, assert);
 
 let passed = 0;
 for (const { name, run } of cases) {

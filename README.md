@@ -16,8 +16,9 @@
 - **Fair comparison**: only like-for-like plans with complete, non-demo pricing are eligible for ranking.
 - **Data integrity**: versioned JSON catalogs, cross-file reference checks and SHA-256 verification on load; price shards are lazy-loaded per provider and region.
 - **Privacy by default**: data stays in the browser; plans are saved to LocalStorage only on explicit action, and can be exported/imported as JSON, CSV or a printable report.
+- **Bilingual UI (Traditional Chinese / English)**: switch from the toolbar or Settings; the choice is remembered, and `?lang=en` opens the English UI directly. The English layer is a dictionary overlay, so the hash-verified data catalogs stay unchanged.
 - **Accessible, responsive UI**: keyboard-navigable architecture diagram (exportable as SVG), verified at 360 / 768 / 1440 px.
-- **Tested**: 38/38 unit, integration and golden pricing tests pass in both Node.js and Chrome; p95 of ~0.6 ms for 100 pricing items.
+- **Tested**: 42/42 unit, integration, golden pricing and translation-coverage tests pass in Node.js; p95 of ~0.6 ms for 100 pricing items.
 
 ### Tech stack
 
@@ -34,7 +35,7 @@ node tests/runner.js                 # optional, Node.js 24+
 
 ### Roadmap
 
-- **P1**: budget-driven reverse planning, traffic & capacity sizing, high availability, security checklist, deployment guides, English UI.
+- **P1**: budget-driven reverse planning, traffic & capacity sizing, high availability, security checklist, deployment guides.
 - **P2**: TCO, plan designer, more hosting services, advanced reports.
 - **P3**: AI/GPU workloads, Kubernetes, committed-use pricing, IaC export.
 
@@ -64,6 +65,12 @@ python -m http.server 8000 --bind 127.0.0.1
 2. 在架構頁檢視服務用途、選用原因、依賴和替代，並可下載 SVG。VM、受管應用與容器的樣本明細會保留待確認及未計項目。
 3. 在試算頁檢視費用週期、變更用量、手動覆寫 USD 費率或加入自訂費目。比較頁可切換週期，符合條件的同等方案才具備排名資格。
 4. 在「我的方案」手動保存、複製或下載 JSON，或匯入同版本快照重算。報告能用瀏覽器列印或另存 PDF，試算頁另有 CSV。
+
+## 介面語言
+
+介面支援繁體中文與英文。可從工具列或設定頁切換，選擇會保存在瀏覽器；網址加上 `?lang=en` 可直接開啟英文介面。首次造訪時，非中文瀏覽器預設使用英文。
+
+英文採字典覆寫：繁中為原文，[js/locales/en.js](js/locales/en.js) 提供逐句與樣式翻譯，由 [js/i18n.js](js/i18n.js) 套用於畫面、CSV 與 SVG 匯出。資料目錄與 SHA-256 不變。新增或修改介面文字或目錄內容時，請同步加入英文，`I03`、`I04` 測試會檢查遺漏的翻譯。
 
 ## 資料與隱私
 

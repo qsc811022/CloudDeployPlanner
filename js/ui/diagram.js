@@ -1,4 +1,5 @@
 import { h, svg } from './dom.js';
+import { translateTree } from '../i18n.js';
 
 const WIDTH = 736;
 const BOX = { width: 162, height: 62, gap: 17 };
@@ -94,5 +95,5 @@ export function renderDiagram(architecture, onSelect) {
 }
 
 export function makeSVG(architecture) {
-  return new XMLSerializer().serializeToString(makeDiagram(buildLayout(architecture.nodes, architecture.edges), architecture.regionId));
+  return new XMLSerializer().serializeToString(translateTree(makeDiagram(buildLayout(architecture.nodes, architecture.edges), architecture.regionId)));
 }

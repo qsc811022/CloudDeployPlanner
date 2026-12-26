@@ -1,5 +1,49 @@
 # CloudDeploy Planner
 
+[English](#english) · [繁體中文](#繁體中文)
+
+## English
+
+**CloudDeploy Planner** is a zero-dependency, static web app that helps people plan a website deployment and estimate its cloud cost across **AWS, Google Cloud and Microsoft Azure**. A seven-step requirements wizard turns plain-language needs (site type, traffic, login, database, region, budget) into a feature-equivalent architecture for each provider, then breaks down every billable meter with its usage, rate source and any missing prices.
+
+> **Status: P0 educational demo.** All SKUs and prices are synthetic sample data for demonstrating the engine. Official price verification against each provider's calculator is tracked in [docs/coverage.md](docs/coverage.md).
+
+### Highlights
+
+- **Requirements → architecture → cost → comparison → saved plan**, end to end in the browser, with no backend and no third-party runtime libraries.
+- **Rule engine** that selects services from requirements and records *why* each service was chosen, its dependencies and alternatives (static hosting, VM, managed app, containers, managed SQL).
+- **Pricing engine** supporting linear, tiered, fixed and bundled pricing, free tiers, minimum charges, billing periods, tax and USD/TWD conversion. Missing prices are flagged and shown as partial subtotals instead of a misleading total.
+- **Fair comparison**: only like-for-like plans with complete, non-demo pricing are eligible for ranking.
+- **Data integrity**: versioned JSON catalogs, cross-file reference checks and SHA-256 verification on load; price shards are lazy-loaded per provider and region.
+- **Privacy by default**: data stays in the browser; plans are saved to LocalStorage only on explicit action, and can be exported/imported as JSON, CSV or a printable report.
+- **Accessible, responsive UI**: keyboard-navigable architecture diagram (exportable as SVG), verified at 360 / 768 / 1440 px.
+- **Tested**: 38/38 unit, integration and golden pricing tests pass in both Node.js and Chrome; p95 of ~0.6 ms for 100 pricing items.
+
+### Tech stack
+
+HTML · CSS · vanilla JavaScript (ES Modules) · JSON · SVG · hash routing · GitHub Pages–ready static hosting.
+
+### Run locally
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+# open http://localhost:8000/        (app)
+# open http://localhost:8000/tests/  (browser test runner)
+node tests/runner.js                 # optional, Node.js 24+
+```
+
+### Roadmap
+
+- **P1**: budget-driven reverse planning, traffic & capacity sizing, high availability, security checklist, deployment guides, English UI.
+- **P2**: TCO, plan designer, more hosting services, advanced reports.
+- **P3**: AI/GPU workloads, Kubernetes, committed-use pricing, IaC export.
+
+See the [development log](docs/development-log.md) and [acceptance matrix](tests/acceptance.md) for details (Traditional Chinese).
+
+---
+
+## 繁體中文
+
 CloudDeploy Planner 是繁體中文的架站規劃與成本試算工具。以七步需求精靈建立 AWS、Google Cloud 或 Microsoft Azure 的功能對照架構，查看每個費項的用量、費率來源與缺項，再將結果保存於本機或下載。
 
 **目前版本使用教育示範資料。** 三雲樣本 SKU 與費率是假設值。可用區、個別服務及帳號資格待確認。缺少已選費項時只呈現已知小計及缺項，相應期間無完整總額。
